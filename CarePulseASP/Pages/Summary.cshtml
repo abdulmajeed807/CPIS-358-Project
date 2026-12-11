@@ -1,0 +1,251 @@
+﻿@page
+@model CarePulseASP.Pages.SummaryModel
+@{
+    ViewData["Title"] = "Visit Summary & Appointments";
+}
+
+<style>
+    .cp-container {
+        max-width: 1050px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .cp-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1.75rem;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .cp-card h2 {
+        margin-top: 0;
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+        color: #0f172a;
+        border-bottom: 2px solid #e0f2fe;
+        padding-bottom: 0.5rem;
+    }
+
+    .cp-form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 0.75rem;
+        align-items: center;
+    }
+
+    .cp-search-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .cp-input {
+        padding: 0.6rem 0.85rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        outline: none;
+    }
+
+    .cp-input:focus {
+        border-color: #0284c7;
+        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .cp-search-bar .cp-input {
+        flex: 1;
+        min-width: 240px;
+    }
+
+    .cp-btn {
+        padding: 0.6rem 1.1rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.92rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.15s ease;
+    }
+
+    .cp-btn-primary {
+        background: #0284c7;
+        color: #ffffff;
+    }
+
+    .cp-btn-primary:hover {
+        background: #0369a1;
+    }
+
+    .cp-btn-secondary {
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+    }
+
+    .cp-btn-secondary:hover {
+        background: #e2e8f0;
+    }
+
+    .cp-btn-success {
+        background: #dcfce7;
+        color: #166534;
+        padding: 0.4rem 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .cp-btn-success:hover {
+        background: #bbf7d0;
+    }
+
+    .cp-btn-danger {
+        background: #fee2e2;
+        color: #991b1b;
+        padding: 0.4rem 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .cp-btn-danger:hover {
+        background: #fecaca;
+    }
+
+    .cp-table-wrap {
+        overflow-x: auto;
+    }
+
+    .cp-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    .cp-table th {
+        background: #f8fafc;
+        color: #334155;
+        font-weight: 700;
+        padding: 0.85rem 1rem;
+        border-bottom: 2px solid #cbd5e1;
+        white-space: nowrap;
+    }
+
+    .cp-table td {
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        color: #1e293b;
+        vertical-align: middle;
+    }
+
+    .cp-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .cp-badge {
+        display: inline-block;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+    }
+
+    .cp-badge-scheduled {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .cp-badge-completed {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .cp-actions {
+        display: flex;
+        gap: 0.45rem;
+        flex-wrap: wrap;
+    }
+</style>
+
+<div class="cp-container">
+    <div class="cp-card">
+        <h2>Book New Appointment</h2>
+        <form method="post" asp-page-handler="Add" class="cp-form-grid">
+            <input asp-for="NewAppointment.PatientName" class="cp-input" placeholder="Patient Name" required />
+            <input asp-for="NewAppointment.DoctorName" class="cp-input" placeholder="Doctor Name" required />
+            <input asp-for="NewAppointment.Department" class="cp-input" placeholder="Department" required />
+            <input asp-for="NewAppointment.VisitDate" type="date" class="cp-input" required />
+            <button type="submit" class="cp-btn cp-btn-primary">+ Add Appointment</button>
+        </form>
+    </div>
+
+    <div class="cp-card">
+        <h2>Appointment Records</h2>
+
+        <form method="get" class="cp-search-bar">
+            <input type="text" name="SearchTerm" value="@Model.SearchTerm" class="cp-input" placeholder="Search by patient, doctor, or department..." />
+            <button type="submit" class="cp-btn cp-btn-primary">Search</button>
+            <a asp-page="/Summary" class="cp-btn cp-btn-secondary">Reset</a>
+        </form>
+
+        <div class="cp-table-wrap">
+            <table class="cp-table">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Appointments.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="6" style="text-align:center; color:#64748b; padding:1.5rem;">
+                                No appointments found matching your search.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model.Appointments)
+                        {
+                            <tr>
+                                <td><strong>@item.PatientName</strong></td>
+                                <td>@item.DoctorName</td>
+                                <td>@item.Department</td>
+                                <td>@item.VisitDate</td>
+                                <td>
+                                    <span class="cp-badge @(item.Status == "Completed" ? "cp-badge-completed" : "cp-badge-scheduled")">
+                                        @item.Status
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="cp-actions">
+                                        @if (item.Status != "Completed")
+                                        {
+                                            <form method="post" asp-page-handler="Complete" asp-route-id="@item.Id">
+                                                <button type="submit" class="cp-btn cp-btn-success">Mark Completed</button>
+                                            </form>
+                                        }
+                                        <form method="post" asp-page-handler="Delete" asp-route-id="@item.Id">
+                                            <button type="submit" class="cp-btn cp-btn-danger">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

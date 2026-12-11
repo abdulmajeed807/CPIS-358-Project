@@ -1,0 +1,41 @@
+﻿@page
+@{
+    ViewData["Title"] = "Doctor Sign Up";
+}
+
+<section class="card" style="max-width: 550px; margin: 40px auto;">
+    <h2 class="section-title">Doctor Registration</h2>
+    <p>Register a physician profile for CarePulse.</p>
+
+    <form method="post" style="margin-top: 20px;">
+        <div class="form-group">
+            <label for="doctorName">Full Name:</label>
+            <input type="text" id="doctorName" name="doctorName" class="form-control" required
+                   placeholder="e.g., Dr. Ahmed Al-Mansoor">
+        </div>
+
+        <div class="form-group">
+            <label for="specialty">Department / Specialty:</label>
+            <input type="text" id="specialty" name="specialty" class="form-control" required
+                   placeholder="e.g., Internal Medicine">
+        </div>
+
+        <div class="form-group">
+            <label for="licenseId">License / Staff ID:</label>
+            <input type="text" id="licenseId" name="licenseId" class="form-control" required
+                   placeholder="Enter license or staff ID">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" class="form-control" required
+                   placeholder="Create a password">
+        </div>
+
+        <button type="submit" class="btn-submit">Register Physician</button>
+    </form>
+
+    <p style="margin-top: 18px;">
+        Already have an account? <a asp-page="/DoctorLogin">Log in here</a>
+    </p>
+</section>

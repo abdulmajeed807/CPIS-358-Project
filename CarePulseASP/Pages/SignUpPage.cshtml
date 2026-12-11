@@ -1,0 +1,29 @@
+﻿@page
+@{
+    ViewData["Title"] = "Login or Sign Up";
+}
+
+<section class="card" style="max-width: 700px; margin: 40px auto; text-align: center;">
+    <h2 class="section-title">Welcome to CarePulse</h2>
+    <p>Choose your role to sign in or register an account.</p>
+
+    <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 25px;">
+        <div class="card" style="flex: 1; min-width: 240px; margin: 0;">
+            <h3>Patient Portal</h3>
+            <p style="margin: 10px 0 18px;">Access visit summaries, prescriptions, and discharge notes.</p>
+            <a asp-page="/PatientLogin" class="btn-submit" style="display: inline-block; text-decoration: none;">Patient Login</a>
+            <div style="margin-top: 12px;">
+                <a asp-page="/PatientSignup">Create Patient Account</a>
+            </div>
+        </div>
+
+        <div class="card" style="flex: 1; min-width: 240px; margin: 0;">
+            <h3>Doctor Portal</h3>
+            <p style="margin: 10px 0 18px;">Review patient records and manage clinical follow-ups.</p>
+            <a asp-page="/DoctorLogin" class="btn-submit" style="display: inline-block; text-decoration: none;">Doctor Login</a>
+            <div style="margin-top: 12px;">
+                <a asp-page="/DoctorSignup">Create Doctor Account</a>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,29 @@
+﻿@page
+@{
+    ViewData["Title"] = "Doctor Login";
+}
+
+<section class="card" style="max-width: 500px; margin: 40px auto;">
+    <h2 class="section-title">Doctor Login</h2>
+    <p>Sign in with your Physician ID or hospital email.</p>
+
+    <form method="post" style="margin-top: 20px;">
+        <div class="form-group">
+            <label for="doctorId">Physician ID or Email:</label>
+            <input type="text" id="doctorId" name="doctorId" class="form-control" required
+                   placeholder="e.g., DOC-104 or doctor@carepulse.local">
+        </div>
+
+        <div class="form-group">
+            <label for="doctorPassword">Password:</label>
+            <input type="password" id="doctorPassword" name="doctorPassword" class="form-control" required
+                   placeholder="Enter your password">
+        </div>
+
+        <button type="submit" class="btn-submit">Log In</button>
+    </form>
+
+    <p style="margin-top: 18px;">
+        Need a physician account? <a asp-page="/DoctorSignup">Register here</a> | <a asp-page="/SignUpPage">Switch role</a>
+    </p>
+</section>
