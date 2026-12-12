@@ -1,0 +1,1 @@
+The CarePulse Hospital Visit Summary System was developed as a dedicated course project for CPIS-358. Our system aims to bridge the information gap in outpatient healthcare by transitioning traditional paper records into a secure, accessible digital dashboard.
