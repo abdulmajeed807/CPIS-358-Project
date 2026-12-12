@@ -11,7 +11,7 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
-// Add your SQLite DbContext (we create AppDbContext in Step 3)
+
 builder.Services.AddDbContext<CarePulseASP.Data.AppDbContext>(options =>
     options.UseSqlite("Data Source=app.db"));
 
@@ -19,7 +19,7 @@ var app = builder.Build();
 
 app.UseStaticFiles();
 app.UseRouting();
-app.UseSession(); // Must come before MapRazorPages
+app.UseSession(); 
 app.UseAuthorization();
 app.MapRazorPages();
 
