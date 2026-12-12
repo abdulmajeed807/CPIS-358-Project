@@ -6,6 +6,12 @@ namespace CarePulseASP.Pages
     public class PatientLoginModel : PageModel
     {
         [BindProperty]
+        public string patientLoginId { get; set; } = "";
+
+        [BindProperty]
+        public string patientPassword { get; set; } = "";
+
+        [BindProperty]
         public string PatientName { get; set; } = "";
 
         [BindProperty]
@@ -15,28 +21,30 @@ namespace CarePulseASP.Pages
 
         public void OnGet()
         {
-            // Read existing cookie if present
             SavedCookieMrn = Request.Cookies["CarePulse_MRN"];
             if (!string.IsNullOrEmpty(SavedCookieMrn))
             {
+                patientLoginId = SavedCookieMrn;
                 Mrn = SavedCookieMrn;
             }
         }
 
         public IActionResult OnPost()
         {
-            if (string.IsNullOrWhiteSpace(PatientName) || string.IsNullOrWhiteSpace(Mrn))
+            string activeId = !string.IsNullOrWhiteSpace(patientLoginId) ? patientLoginId : Mrn;
+            string activeName = !string.IsNullOrWhiteSpace(PatientName) ? PatientName : $"Patient ({activeId})";
+
+            if (string.IsNullOrWhiteSpace(activeId))
             {
-                ModelState.AddModelError("", "Please enter both your name and MRN.");
                 return Page();
             }
 
-            // 1. Store in Session
-            HttpContext.Session.SetString("CurrentPatientName", PatientName);
-            HttpContext.Session.SetString("CurrentPatientMrn", Mrn);
+            
+            HttpContext.Session.SetString("CurrentPatientName", activeName);
+            HttpContext.Session.SetString("CurrentPatientMrn", activeId);
 
-            // 2. Store in Cookie (expires in 7 days)
-            Response.Cookies.Append("CarePulse_MRN", Mrn, new CookieOptions
+            
+            Response.Cookies.Append("CarePulse_MRN", activeId, new CookieOptions
             {
                 Expires = DateTimeOffset.UtcNow.AddDays(7),
                 HttpOnly = true
